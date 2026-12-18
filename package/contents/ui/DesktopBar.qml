@@ -28,7 +28,7 @@ Item {
     readonly property int highlightThickness: Kirigami.Units.smallSpacing
 
     property bool verticalDesktopBar
-    property KWinComponents.WindowModel windowModel
+    property QtObject windowModel
     property alias desktopModel: desktopRepeater.model
     property QtObject selectedDesktop: null
     property var heap
@@ -60,7 +60,7 @@ Item {
                     height: bar.columnHeight
                     spacing: Kirigami.Units.smallSpacing
 
-                    required property KWinComponents.VirtualDesktop desktop
+                    required property QtObject desktop
                     required property int index
 
                     Keys.onEnterPressed: activate();

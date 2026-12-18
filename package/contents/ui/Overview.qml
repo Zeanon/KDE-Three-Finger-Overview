@@ -5,7 +5,8 @@
 
     SPDX-License-Identifier: GPL-2.0-or-later
 
-    Copied from Plasma's Overview (src/plugins/overview/Main.qml in KWin 6.8.1)
+    Copied from Plasma's Overview (src/plugins/overview/Main.qml in KWin 6.8.1,
+    matched to the one built into KWin 6.7.4)
     for Three Finger Overview. Changes: effect is untyped, so the properties
     main.qml adds to it can be read, and search results use Milou's own
     KRunner manager.
@@ -27,7 +28,7 @@ FocusScope {
     focus: true
 
     readonly property var effect: KWinComponents.SceneView.effect
-    readonly property KWinComponents.Output targetScreen: KWinComponents.SceneView.screen
+    readonly property QtObject targetScreen: KWinComponents.SceneView.screen
 
     readonly property bool lightBackground: Math.max(Kirigami.Theme.backgroundColor.r,
                                                      Kirigami.Theme.backgroundColor.g,
@@ -478,7 +479,7 @@ FocusScope {
                 }
 
 
-                required property KWinComponents.VirtualDesktop desktop
+                required property QtObject desktop
                 required property int index
                 readonly property bool current: currentDesktop === desktop
                 readonly property bool nearCurrent: Math.abs(deltaColumn) <= 1 && Math.abs(deltaRow) <= 1
@@ -859,7 +860,7 @@ FocusScope {
 
     Connections {
         target: effect
-        function onDesktopOffsetChanged(screen) {
+        onDesktopOffsetChanged: (screen) => {
             if (screen !== container.targetScreen) {
                 return;
             }

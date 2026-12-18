@@ -3,8 +3,8 @@
 
     SPDX-License-Identifier: GPL-2.0-or-later
 
-    Copied unchanged from Plasma's Overview (src/plugins/overview/DesktopView.qml in
-    KWin 6.8.1) for Three Finger Overview.
+    Copied from Plasma's Overview (src/plugins/overview/DesktopView.qml in
+    KWin 6.8.1) for Three Finger Overview, with untyped properties for KWin 6.7.
 */
 
 import QtQuick
@@ -13,8 +13,8 @@ import org.kde.kwin as KWinComponents
 Item {
     id: desktopView
 
-    required property KWinComponents.WindowModel windowModel
-    required property KWinComponents.VirtualDesktop desktop
+    required property QtObject windowModel
+    required property QtObject desktop
 
     Repeater {
         model: KWinComponents.WindowFilterModel {
