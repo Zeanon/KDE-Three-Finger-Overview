@@ -16,7 +16,7 @@ Overview as before.
 
 ## Install
 
-Plasma 6.8, on Wayland.
+Plasma 6.7.4 or later, on Wayland.
 
 ```bash
 bash tools/install.sh      # install or upgrade, and turn it on
