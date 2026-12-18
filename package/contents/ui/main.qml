@@ -33,7 +33,7 @@ SceneEffect {
     readonly property bool ignoreMinimized: false
     readonly property bool filterWindows: true
     readonly property bool organizedGrid: true
-    readonly property real gestureThreshold: 0.1
+    readonly property real gestureThreshold: 0.5
     readonly property real overviewPartialActivationFactor: overviewState.partialActivationFactor
     readonly property bool overviewGestureInProgress: overviewState.inProgress
     readonly property real transitionPartialActivationFactor: transitionState.partialActivationFactor
