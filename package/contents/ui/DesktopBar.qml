@@ -4,8 +4,8 @@
 
     SPDX-License-Identifier: GPL-2.0-or-later
 
-    Copied unchanged from Plasma's Overview (src/plugins/overview/DesktopBar.qml in
-    KWin 6.8.1) for Three Finger Overview.
+    Copied from Plasma's Overview (src/plugins/overview/DesktopBar.qml in
+    KWin 6.8.1) for Three Finger Overview, with untyped properties for KWin 6.7.
 */
 
 import QtQuick

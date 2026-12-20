@@ -8,8 +8,9 @@
     Copied from Plasma's Overview (src/plugins/overview/Main.qml in KWin 6.8.1,
     matched to the one built into KWin 6.7.4)
     for Three Finger Overview. Changes: effect is untyped, so the properties
-    main.qml adds to it can be read, and search results use Milou's own
-    KRunner manager.
+    main.qml adds to it can be read, search results use Milou's own
+    KRunner manager, and screen and desktop properties are QtObject for
+    KWin 6.7.
 */
 
 import QtQuick
