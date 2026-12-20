@@ -7,7 +7,9 @@ ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 ENABLE=$([ "${1:-}" = "--no-enable" ] && echo 0 || echo 1)
 effects() { qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects."$@" 2>/dev/null || true; }
 
+UPGRADE=0
 if kpackagetool6 --type=KWin/Effect --show threefingeroverview >/dev/null 2>&1; then
+    UPGRADE=1
     kpackagetool6 --type=KWin/Effect --upgrade "$ROOT/package"
 else
     kpackagetool6 --type=KWin/Effect --install "$ROOT/package"
@@ -23,7 +25,10 @@ if qdbus6 org.kde.KWin /KWin >/dev/null 2>&1; then
         effects unloadEffect threefingeroverview >/dev/null
         effects loadEffect threefingeroverview >/dev/null
     fi
-    if [ "$(effects isEffectLoaded threefingeroverview)" = true ]; then
+    if [ "$UPGRADE" = 1 ]; then
+        # A running KWin keeps the old QML cached, even across a reload.
+        echo "Upgraded: log out and back in to run the new version."
+    elif [ "$(effects isEffectLoaded threefingeroverview)" = true ]; then
         echo "Three Finger Overview is running the version just installed."
     elif [ "$ENABLE" = 1 ]; then
         echo "KWin finds a new effect only when it starts: log out and back in once."
